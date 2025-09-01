@@ -1,6 +1,7 @@
+import { Colors } from '@/constants/Colors';
+import { useContext } from 'react';
 import { StyleSheet, Text, type TextProps } from 'react-native';
-
-import { useThemeColor } from '@/hooks/useThemeColor';
+import { ThemeContext } from './ThemeContext';
 
 export type ThemedTextProps = TextProps & {
   lightColor?: string;
@@ -15,7 +16,9 @@ export function ThemedText({
   type = 'default',
   ...rest
 }: ThemedTextProps) {
-  const color = useThemeColor({ light: lightColor, dark: darkColor }, 'text');
+  const { theme } = useContext(ThemeContext);
+  const themeColors = Colors[theme as 'light' | 'dark'];
+  const color = themeColors.text;
 
   return (
     <Text
@@ -27,6 +30,7 @@ export function ThemedText({
         type === 'subtitle' ? styles.subtitle : undefined,
         type === 'link' ? styles.link : undefined,
         style,
+        { fontFamily: 'Rubik' }
       ]}
       {...rest}
     />

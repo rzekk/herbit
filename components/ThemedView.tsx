@@ -1,6 +1,7 @@
+import { ThemeContext } from '@/components/ThemeContext';
+import { Colors } from '@/constants/Colors';
+import { useContext } from 'react';
 import { SafeAreaView, type ViewProps } from 'react-native';
-
-import { useThemeColor } from '@/hooks/useThemeColor';
 
 export type ThemedViewProps = ViewProps & {
   lightColor?: string;
@@ -8,7 +9,9 @@ export type ThemedViewProps = ViewProps & {
 };
 
 export function ThemedView({ style, lightColor, darkColor, ...otherProps }: ThemedViewProps) {
-  const backgroundColor = useThemeColor({ light: lightColor, dark: darkColor }, 'background');
+  const { theme } = useContext(ThemeContext);
+  const themeColors = Colors[theme === "dark" ? "dark" : "light"];
+  const backgroundColor = themeColors.background;
 
   return <SafeAreaView style={[{ backgroundColor }, style]} {...otherProps} />;
 }
